@@ -12,7 +12,7 @@ concatenated YAML to `data/<YYMMDD>.yml`.
 │           x-cmd-install-action              │
 │                                             │
 │  1. install  x-cmd-action/x-cmd@v1         │
-│           (stream: x7 by default)           │
+│           (stream: index.html — stable)     │
 │                                             │
 │  2. card     x repo card --yml OWNER        │
 │           → /tmp/card.yml                   │
@@ -93,7 +93,7 @@ That's the entire per-repo workflow. No bash, no jq, no card.sh copy.
 |---|---|---|---|
 | `owner-repo` | yes | — | Upstream `owner/repo` (e.g. `jqlang/jq`). Used by card and loc stages. |
 | `scorecard` | no | `""` | GitHub path for the OpenSSF scorecard API. Defaults to `owner-repo`. May differ when a project was renamed — e.g. `jqlang/jq` upstream but `github.com/stedolan/jq` on the scorecard backend. |
-| `stream` | no | `x7` | x-cmd release stream passed to `x-cmd-action/x-cmd`. `index.html` for stable, `x7` for alpha, `x1`–`x6` for older experimental builds. |
+| `stream` | no | `index.html` | x-cmd release stream passed to `x-cmd-action/x-cmd`. `index.html` for stable, `x7` for alpha, `x1`–`x6` for older experimental builds. The numbered streams install by cloning source over the git protocol; the stable stream downloads a prebuilt tarball and so has no dependency on any git host. |
 | `commit-message` | no | `card: collect <YYMMDD> snapshot` | Commit message for the data commit. |
 
 ## Outputs

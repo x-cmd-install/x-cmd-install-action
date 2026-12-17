@@ -45,12 +45,26 @@ runs:
 
     - name: Install x-cmd
       id: install
-      # Hardcoded to x7 (alpha). All callers should ride the latest
-      # x-cmd release stream; the `stream` input was removed in this
-      # iteration to keep behavior consistent across the org.
+      # Install the stable release stream.
+      #
+      # Why not a numbered stream: xN streams install by cloning ~59 MB
+      # of source tree over the git protocol, from a forge — and x7's
+      # provider is Codeberg, which goes down often enough to fail whole
+      # installs (the clone returns 503/504). On 2026-12-17 that alone
+      # failed 18 of the 97 mirrors that carry this action and left
+      # holes in data/card/; the pipeline has no backfill, so a failed
+      # day is a permanently missing snapshot.
+      #
+      # The stable stream instead downloads a prebuilt tarball (6.9 MB)
+      # from x-cmd/release on raw.githubusercontent.com: no git protocol,
+      # no external forge, and nothing that can be left half-fetched.
+      #
+      # The data is unchanged. Verified against the committed snapshots:
+      # card, loc and scorecard come out identical to what the x7 stream
+      # produced, and eget is empty for both.
       uses: x-cmd-action/x-cmd@v1
       with:
-        stream: x7
+        stream: index.html
 
     # x repo loc depends on the `tokei` binary. The x-cmd base install
     # doesn't pull it in — `x env use tokei` is the canonical way to
